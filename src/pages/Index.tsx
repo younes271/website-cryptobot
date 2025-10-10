@@ -287,7 +287,7 @@ const Index = () => {
               <CardHeader>
                 <div className="text-4xl mb-2">⭐</div>
                 <CardTitle className="text-3xl">PRO</CardTitle>
-                <div className="text-3xl font-bold mt-2">€9.99<span className="text-lg text-muted-foreground">/mo</span></div>
+                <div className="text-3xl font-bold mt-2">19.99 USDT<span className="text-lg text-muted-foreground">/mo</span></div>
                 <CardDescription className="text-sm">annual | €14.99/mo monthly</CardDescription>
               </CardHeader>
               <CardContent>
