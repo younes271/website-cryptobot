@@ -14,10 +14,33 @@ import {
   Check,
   ChevronDown
 } from "lucide-react";
-import dashboardPreview from "@/assets/dashboard-preview.png";
+import dashboardMain from "@/assets/dashboard-main.webp";
+import dashboardScanner from "@/assets/dashboard-scanner.png";
+import dashboardBuyOrder from "@/assets/dashboard-buy-order.png";
+import dashboardLimitBuy from "@/assets/dashboard-limit-buy.png";
+import dashboardSellOrder from "@/assets/dashboard-sell-order.png";
+import dashboardStopLimit from "@/assets/dashboard-stop-limit.png";
+import dashboardSettings from "@/assets/dashboard-settings.png";
+import dashboardSignals from "@/assets/dashboard-signals.png";
+import dashboardAutoTpsl from "@/assets/dashboard-auto-tpsl.png";
+import dashboardAutotrade from "@/assets/dashboard-autotrade.png";
 
 const Index = () => {
   const [isHeaderSticky, setIsHeaderSticky] = useState(false);
+  const [activePreview, setActivePreview] = useState(0);
+
+  const dashboardPreviews = [
+    { src: dashboardMain, alt: "Main Dashboard - Live Status & Balance" },
+    { src: dashboardScanner, alt: "Token Scanner - AI Market Analysis" },
+    { src: dashboardSignals, alt: "Signal Monitoring - Real-Time Alerts" },
+    { src: dashboardBuyOrder, alt: "Market Buy Order - Quick Trading" },
+    { src: dashboardLimitBuy, alt: "Limit Buy Order - Strategic Orders" },
+    { src: dashboardSellOrder, alt: "Sell Order - Profit Taking" },
+    { src: dashboardStopLimit, alt: "Stop Limit Orders - Risk Management" },
+    { src: dashboardAutoTpsl, alt: "Auto TP/SL - Automated Protection" },
+    { src: dashboardAutotrade, alt: "AutoTrade - Full Automation" },
+    { src: dashboardSettings, alt: "Settings - Exchange Configuration" },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -206,16 +229,45 @@ const Index = () => {
 
       {/* SCREENSHOT / MOCKUP */}
       <section className="py-20 px-4 bg-secondary/30">
-        <div className="container mx-auto max-w-5xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">Dashboard Preview</h2>
           
-          <Card className="overflow-hidden">
-            <img 
-              src={dashboardPreview} 
-              alt="Crypoto Bot Dashboard Interface" 
-              className="w-full h-auto"
-            />
-          </Card>
+          <div className="space-y-8">
+            {/* Main Preview */}
+            <Card className="overflow-hidden">
+              <img 
+                src={dashboardPreviews[activePreview].src} 
+                alt={dashboardPreviews[activePreview].alt}
+                className="w-full h-auto"
+              />
+            </Card>
+
+            {/* Thumbnail Grid */}
+            <div className="grid grid-cols-5 gap-3">
+              {dashboardPreviews.map((preview, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActivePreview(index)}
+                  className={`relative overflow-hidden rounded-lg border-2 transition-all hover:scale-105 ${
+                    activePreview === index 
+                      ? 'border-primary shadow-lg' 
+                      : 'border-transparent opacity-60 hover:opacity-100'
+                  }`}
+                >
+                  <img 
+                    src={preview.src} 
+                    alt={preview.alt}
+                    className="w-full h-auto"
+                  />
+                </button>
+              ))}
+            </div>
+
+            {/* Preview Description */}
+            <p className="text-center text-lg text-muted-foreground">
+              {dashboardPreviews[activePreview].alt}
+            </p>
+          </div>
         </div>
       </section>
 
