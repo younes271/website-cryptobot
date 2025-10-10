@@ -442,7 +442,7 @@ const Index = () => {
             <AccordionItem value="item-4">
               <AccordionTrigger>How many signals do I get?</AccordionTrigger>
               <AccordionContent>
-                Free = 10/month, Pro = 100/month, Elite = 300/day ⚡
+                Free = 10/day, Pro = 100/day, Elite = 300/day ⚡ (resets at 00:00 European time)
               </AccordionContent>
             </AccordionItem>
 
