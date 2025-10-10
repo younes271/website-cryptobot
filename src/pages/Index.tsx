@@ -231,7 +231,7 @@ const Index = () => {
               <CardHeader>
                 <div className="text-4xl mb-2">🆓</div>
                 <CardTitle className="text-3xl">FREE</CardTitle>
-                <div className="text-3xl font-bold mt-2">€0.00<span className="text-lg text-muted-foreground">/mo</span></div>
+                <div className="text-3xl font-bold mt-2">0.00 USDT<span className="text-lg text-muted-foreground">/mo</span></div>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3">
@@ -245,7 +245,7 @@ const Index = () => {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-sm">🧭</span>
-                    <span>Token Scanner: 5</span>
+                    <span>Token Scanner: 1</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-sm">📝</span>
@@ -288,7 +288,7 @@ const Index = () => {
                 <div className="text-4xl mb-2">⭐</div>
                 <CardTitle className="text-3xl">PRO</CardTitle>
                 <div className="text-3xl font-bold mt-2">19.99 USDT<span className="text-lg text-muted-foreground">/mo</span></div>
-                <CardDescription className="text-sm">annual | €14.99/mo monthly</CardDescription>
+                <CardDescription className="text-sm">14.99 USDT/mo annual | 19.99 USDT/mo monthly</CardDescription>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3">
@@ -341,8 +341,8 @@ const Index = () => {
               <CardHeader>
                 <div className="text-4xl mb-2">🚀</div>
                 <CardTitle className="text-3xl">ELITE</CardTitle>
-                <div className="text-3xl font-bold mt-2">€29.99<span className="text-lg text-muted-foreground">/mo</span></div>
-                <CardDescription className="text-sm">annual | €44.99/mo monthly</CardDescription>
+                <div className="text-3xl font-bold mt-2">59.99 USDT<span className="text-lg text-muted-foreground">/mo</span></div>
+                <CardDescription className="text-sm">44.99 USDT/mo annual | 59.99 USDT/mo monthly</CardDescription>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3">
