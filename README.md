@@ -1,73 +1,281 @@
-# Welcome to your Lovable project
+# Crypoto Bot - AI Crypto Trading Assistant
 
-## Project info
+A modern React application with Express.js backend for AI-powered crypto trading assistance, featuring real-time token scanning and trading signals for KuCoin.
 
-**URL**: https://lovable.dev/projects/680ba345-cabc-454b-950c-acc0d771705d
+## 🚀 Features
 
-## How can I edit this code?
+- **AI Token Scanner**: 24/7 market scanning to discover new tokens
+- **Real-Time Signals**: Instant alerts for buy, sell, stop-loss, and take-profit opportunities
+- **Manual Trading**: Full control with manual trading options
+- **KuCoin Integration**: Seamlessly works with KuCoin exchange
+- **Secure Contact Form**: Email integration with validation and error handling
+- **Responsive Design**: Modern UI with Tailwind CSS and shadcn/ui components
 
-There are several ways of editing your application.
+## 🛠️ Tech Stack
 
-**Use Lovable**
+### Frontend
+- **React 18** with TypeScript
+- **Vite** for fast development and building
+- **Tailwind CSS** for styling
+- **shadcn/ui** for UI components
+- **Lucide React** for icons
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/680ba345-cabc-454b-950c-acc0d771705d) and start prompting.
+### Backend
+- **Node.js** with Express.js
+- **Nodemailer** for email functionality
+- **Express Rate Limit** for API protection
+- **Helmet** for security headers
+- **Express Validator** for input validation
 
-Changes made via Lovable will be committed automatically to this repo.
+### Infrastructure
+- **Docker** for containerization
+- **Nginx** reverse proxy (global)
+- **SMTP** email service integration
 
-**Use your preferred IDE**
+## 📋 Prerequisites
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Docker and Docker Compose installed
+- SMTP email credentials (for contact form)
+- Global Nginx configured (for production)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🚀 Quick Start
 
-Follow these steps:
+### 1. Clone the Repository
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```bash
+git clone <repository-url>
+cd crypoto-trade-assist
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### 2. Environment Setup
 
-# Step 3: Install the necessary dependencies.
-npm i
+Copy the environment template and configure your settings:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+cp .env.example .env
+```
+
+Edit `.env` with your configuration:
+
+```env
+# Email Configuration
+EMAIL_HOST=your-smtp-host.com
+EMAIL_PORT=465
+EMAIL_SECURE=true
+EMAIL_USER=your-email@domain.com
+EMAIL_PASS=your-email-password
+EMAIL_FROM=your-email@domain.com
+
+# Application Configuration
+NODE_ENV=production
+PORT=3001
+HOST=0.0.0.0
+FRONTEND_URL=https://yourdomain.com
+
+# Security
+JWT_SECRET=your-jwt-secret-key
+```
+
+### 3. Build and Run
+
+```bash
+# Build and start all services
+docker-compose up --build -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+```
+
+### 4. Access the Application
+
+- **Frontend**: http://localhost:3000
+- **Backend API**: http://localhost:3001
+- **Health Check**: http://localhost:3001/health
+
+## 🏗️ Development
+
+### Local Development
+
+```bash
+# Install dependencies
+npm install
+
+# Start frontend development server
+npm run dev
+
+# Start backend development server
+cd backend
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Docker Development
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+# Build specific service
+docker-compose build frontend
+docker-compose build backend
 
-**Use GitHub Codespaces**
+# Rebuild without cache
+docker-compose build --no-cache
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# View service logs
+docker-compose logs frontend
+docker-compose logs backend
+```
 
-## What technologies are used for this project?
+## 🌐 Production Deployment
 
-This project is built with:
+### Nginx Configuration
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Configure your global Nginx to proxy requests:
 
-## How can I deploy this project?
+```nginx
+server {
+    server_name yourdomain.com;
+    
+    # Frontend
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    
+    # Backend API
+    location /api/ {
+        proxy_pass http://localhost:3001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    
+    # Health check
+    location /health {
+        proxy_pass http://localhost:3001/health;
+    }
+}
+```
 
-Simply open [Lovable](https://lovable.dev/projects/680ba345-cabc-454b-950c-acc0d771705d) and click on Share -> Publish.
+### SSL Configuration
 
-## Can I connect a custom domain to my Lovable project?
+Ensure your Nginx has SSL certificates configured for HTTPS.
 
-Yes, you can!
+## 📁 Project Structure
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```
+crypoto-trade-assist/
+├── backend/                 # Express.js API server
+│   ├── Dockerfile          # Backend container config
+│   ├── package.json        # Backend dependencies
+│   └── server.js           # Main server file
+├── public/                  # Static assets
+├── src/                     # React source code
+│   ├── components/          # Reusable UI components
+│   ├── pages/              # Page components
+│   ├── assets/             # Images and static files
+│   └── main.tsx            # React entry point
+├── Dockerfile.frontend     # Frontend container config
+├── docker-compose.yml      # Docker services configuration
+├── package.json            # Frontend dependencies
+├── .env.example            # Environment variables template
+├── .gitignore              # Git ignore rules
+└── README.md               # This file
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 🔧 API Endpoints
+
+### Contact Form
+- **POST** `/api/contact` - Submit contact form
+  - Body: `{ name, email, message }`
+  - Validation: Name (2-50 chars), Email (valid format), Message (10-1000 chars)
+
+### Health Check
+- **GET** `/health` - Service health status
+
+## 🛡️ Security Features
+
+- **Rate Limiting**: 10 requests per 15 minutes per IP
+- **Input Validation**: Server-side validation for all inputs
+- **Security Headers**: Helmet.js for security headers
+- **CORS**: Properly configured for frontend domain
+- **Error Handling**: Secure error responses
+
+## 📧 Email Configuration
+
+The contact form uses Nodemailer with SMTP configuration:
+
+- **SMTP Host**: Configured via `EMAIL_HOST`
+- **Port**: Usually 465 for SSL or 587 for TLS
+- **Authentication**: Username and password required
+- **Security**: SSL/TLS encryption
+
+## 🐳 Docker Services
+
+### Frontend Service
+- **Image**: Custom React app with `serve`
+- **Port**: 3000
+- **Purpose**: Serves the React application
+
+### Backend Service
+- **Image**: Custom Node.js API
+- **Port**: 3001
+- **Purpose**: Handles API requests and email sending
+
+## 🔍 Troubleshooting
+
+### Common Issues
+
+1. **Email not sending**
+   - Check SMTP credentials in `.env`
+   - Verify email service settings
+   - Check firewall/network restrictions
+
+2. **Docker build failures**
+   - Clear Docker cache: `docker system prune -a`
+   - Rebuild without cache: `docker-compose build --no-cache`
+
+3. **Port conflicts**
+   - Change ports in `docker-compose.yml`
+   - Stop conflicting services
+
+### Debug Commands
+
+```bash
+# Check container status
+docker-compose ps
+
+# View logs
+docker-compose logs -f
+
+# Restart services
+docker-compose restart
+
+# Rebuild and restart
+docker-compose up --build -d
+```
+
+## 📝 License
+
+This project is proprietary software. All rights reserved.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📞 Support
+
+For support and questions, please use the contact form on the website or create an issue in the repository.
+
+---
+
+**Note**: This application is designed for KuCoin integration only. Ensure you have proper API credentials and follow all security best practices when deploying to production.

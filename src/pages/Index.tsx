@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Download, 
   Shield, 
@@ -24,6 +25,163 @@ import dashboardSettings from "@/assets/dashboard-settings.png";
 import dashboardSignals from "@/assets/dashboard-signals.png";
 import dashboardAutoTpsl from "@/assets/dashboard-auto-tpsl.png";
 import dashboardAutotrade from "@/assets/dashboard-autotrade.png";
+
+// Contact Form Component
+const ContactForm = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<{[key: string]: string}>({});
+  const { toast } = useToast();
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+    
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setErrors({});
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        toast({
+          title: "Message sent successfully!",
+          description: result.message,
+        });
+        setFormData({ name: '', email: '', message: '' });
+        setErrors({});
+      } else {
+        // Handle validation errors
+        if (result.errors && Array.isArray(result.errors)) {
+          const newErrors: {[key: string]: string} = {};
+          result.errors.forEach((error: any) => {
+            newErrors[error.path] = error.msg;
+          });
+          setErrors(newErrors);
+          
+          toast({
+            title: "Validation Error",
+            description: "Please check the form fields and try again.",
+            variant: "destructive",
+          });
+        } else {
+          toast({
+            title: "Error",
+            description: result.message || "Failed to send message. Please try again.",
+            variant: "destructive",
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please check your connection and try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <label htmlFor="name" className="block text-sm font-medium mb-2">Name or psudo name</label>
+        <Input 
+          id="name" 
+          name="name" 
+          value={formData.name}
+          onChange={handleInputChange}
+          placeholder="Your name" 
+          required 
+          className={errors.name ? "border-red-500 focus:border-red-500" : ""}
+        />
+        {errors.name && (
+          <p className="text-red-500 text-sm mt-1">{errors.name}</p>
+        )}
+      </div>
+      
+      <div>
+        <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
+        <Input 
+          id="email" 
+          name="email" 
+          type="email" 
+          value={formData.email}
+          onChange={handleInputChange}
+          placeholder="your.email@example.com" 
+          required 
+          className={errors.email ? "border-red-500 focus:border-red-500" : ""}
+        />
+        {errors.email && (
+          <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+        )}
+      </div>
+      
+      <div>
+        <label htmlFor="message" className="block text-sm font-medium mb-2">
+          Message
+          <span className="text-sm text-muted-foreground ml-2">
+            ({formData.message.length}/1000 characters, minimum 10)
+          </span>
+        </label>
+        <Textarea 
+          id="message" 
+          name="message" 
+          value={formData.message}
+          onChange={handleInputChange}
+          placeholder="How can we help you? (minimum 10 characters)" 
+          rows={5} 
+          required 
+          className={errors.message ? "border-red-500 focus:border-red-500" : ""}
+        />
+        {errors.message && (
+          <p className="text-red-500 text-sm mt-1">{errors.message}</p>
+        )}
+        {formData.message.length > 0 && formData.message.length < 10 && (
+          <p className="text-amber-500 text-sm mt-1">
+            Please enter at least 10 characters ({10 - formData.message.length} more needed)
+          </p>
+        )}
+      </div>
+      
+      <Button 
+        type="submit" 
+        className="w-full bg-primary hover:bg-primary/90" 
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? "Sending..." : "Send Message"}
+      </Button>
+    </form>
+  );
+};
 
 const Index = () => {
   const [isHeaderSticky, setIsHeaderSticky] = useState(false);
@@ -455,7 +613,11 @@ const Index = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-8">Ready to Start Trading?</h2>
           <p className="text-xl text-muted-foreground mb-8">Download Crypoto Bot for Windows and begin your automated trading journey</p>
           
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-lg px-8 py-6">
+          <Button 
+            size="lg" 
+            className="bg-primary hover:bg-primary/90 text-lg px-8 py-6"
+            onClick={() => window.open('https://mega.nz/file/aZtxQSTR#lPTfm7L-mraBShB3n-UIeQYHO2yrLGT5JQrBklbrgco', '_blank')}
+          >
             <Download className="mr-2 h-6 w-6" />
             Download for Windows
           </Button>
@@ -529,31 +691,7 @@ const Index = () => {
           
           <Card>
             <CardContent className="pt-6">
-              <form 
-                action="mailto:support@crypotobot.com"
-                method="POST"
-                encType="text/plain"
-                className="space-y-4"
-              >
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
-                  <Input id="name" name="name" placeholder="Your name" required />
-                </div>
-                
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
-                  <Input id="email" name="email" type="email" placeholder="your.email@example.com" required />
-                </div>
-                
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
-                  <Textarea id="message" name="message" placeholder="How can we help you?" rows={5} required />
-                </div>
-                
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                  Send Message
-                </Button>
-              </form>
+              <ContactForm />
             </CardContent>
           </Card>
         </div>
